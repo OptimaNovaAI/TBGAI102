@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Excellence Hub | OptimaNova AI</title>
+  <style>
+    :root{
+      --bg:#0b0820;
+      --panel:#101228;
+      --panel-2:#1a0f3a;
+      --text:#e9ecf2;
+      --muted:#aab2c5;
+      --accent:#60a5fa;
+      --accent-2:#8b5cf6;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --error:#f87171;
+      --card:#0d0f24;
+      --border:#2a2f45;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;
+      background:radial-gradient(1000px 600px at 15% 0%, rgba(96,165,250,.15), transparent 60%),linear-gradient(180deg, #0b0820, #1a0f3a 45%, #0b0e22);color:var(--text);line-height:1.45}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.9);backdrop-filter: blur(6px);border-bottom:1px solid var(--border)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .title-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .logo{width:40px;height:40px;border-radius:8px;background:radial-gradient(circle at 30% 30%, var(--accent), transparent 60%),
+                 radial-gradient(circle at 70% 70%, var(--accent-2), transparent 60%),#0a0f1f;border:1px solid var(--border);
+                 box-shadow:0 4px 20px rgba(34,211,238,.2), inset 0 0 25px rgba(167,139,250,.1)}
+    h1{margin:0;font-size:1.25rem;letter-spacing:.2px}
+    nav{margin-top:8px;display:flex;flex-wrap:wrap;gap:10px}
+    nav a{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#0b1020}
+    nav a:hover{background:#0f1528}
+    .quick{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .btn{padding:10px 14px;background:#0b1020;border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer}
+    .btn:hover{background:#0f1528}
+    .accent{border-color:rgba(34,211,238,.5)} .ok{border-color:rgba(52,211,153,.5)} .warn{border-color:rgba(251,191,36,.5)}
+    .main .section{padding:32px 0;border-bottom:1px dashed var(--border)}
+    h2{font-size:1.35rem;margin:0 0 12px} h3{font-size:1.05rem;margin:16px 0 8px;color:#c7d2fe}
+    p.lead{color:var(--muted);max-width:70ch}
+    .grid{display:grid;gap:16px} .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .panel{background:linear-gradient(180deg,#0c1224,#0a0f1f);border:1px solid var(--border);border-radius:14px;padding:16px;
+           box-shadow:0 3px 18px rgba(0,0,0,.25), inset 0 0 15px rgba(167,139,250,.06)}
+    ul,ol{margin:8px 0 8px 20px} li{margin:6px 0}
+    .pill{display:inline-block;padding:2px 8px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.85rem}
+    .callout{border-left:4px solid var(--accent);padding:10px 12px;background:#0b1020;border:1px solid var(--border);border-radius:10px}
+    .code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+          background:#0b1020;border:1px solid var(--border);border-radius:8px;padding:10px;white-space:pre-wrap}
+    .copy-wrap{position:relative} .copy-btn{position:absolute;top:8px;right:8px;font-size:.85rem;padding:6px 10px}
+    .note{width:100%;min-height:110px;background:#0b1020;border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:900px){.grid-2,.two-col{grid-template-columns:1fr} .grid-3{grid-template-columns:1fr}}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+    .prompt-card{background:#0b1020;border:1px solid var(--border);border-radius:12px;padding:12px}
+    .prompt-card h4{margin:0 0 6px;font-size:1rem;color:#e9d5ff}
+    .prompt-card p{margin:0 0 6px}
+    .small{font-size:.9rem;color:var(--muted)}
+    footer{padding:40px 0;color:var(--muted);text-align:center}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);margin:14px 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  
+    details{border:1px solid var(--border);border-radius:12px;padding:10px;background:#0b1020}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:600;color:#c7d2fe}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="title-wrap">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>AI Excellence Hub</h1>
+        <span class="pill">OptimaNova AI</span>
+        
+        
+        
+      </div>
+      <nav aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#facilitation">Facilitator Tools</a>
+        <a href="#activity1">Activity 1</a>
+        <a href="#activity2">Activity 2</a>
+        <a href="#starter">Starter Packs</a>
+        <a href="#report">Report Out</a>
+        <a href="#library">Prompt Library</a>
+        <a href="#cards">Prompt Cards</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+      <div class="quick">
+        <button class="btn accent" onclick="window.print()">Print or Save as PDF</button>
+        <button class="btn ok" onclick="clearAllNotes()">Reset Saved Notes</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="overview" class="section">
+      <h2>Overview</h2>
+      <p class="lead">This hub supports The Brand Guild AI 102 workshop. Use it to guide activities, capture team outputs, and share resources. Inside you will find ready prompts, worksheets, timers, a time‑saved calculator, and printable prompt cards.</p>
+      <div class="callout small">
+        Facilitation tips: mix power users with skeptics in Activity 1. Regroup by function for Activity 2. Keep a fast cadence and focus on real work.
+      </div>
+    </section>
+
+    <section id="agenda" class="section">
+      <h2>Agenda</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>Session Flow</h3>
+          <ol>
+            <li><strong>Opening and survey hits</strong> 15 min</li>
+            <li><strong>Activity 1</strong> Prompt Challenge 20 min</li>
+            <li><strong>Activity 2</strong> Team solution design 30 min</li>
+            <li><strong>Report outs</strong> 20 min</li>
+            <li><strong>Wrap up and next steps</strong> 5 min</li>
+          </ol>
+          <p class="small">Adjust timings as needed to protect hands‑on time.</p>
+          <div class="hr"></div>
+          <div class="small">Use the timers to keep groups on track. Notes boxes autosave locally in your browser.</div>
+          <div style="margin-top:8px">
+            <span class="small">Generic Timer</span>
+            <span class="pill" id="mainTime">00:00</span>
+            <button class="btn" onclick="startTimer('main')">Start</button>
+            <button class="btn" onclick="pauseTimer('main')">Pause</button>
+            <button class="btn" onclick="resetTimer('main')">Reset</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Session Notes</h3>
+          <textarea id="notes_session" class="note" placeholder="Key reminders, room setup, materials"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilitation" class="section">
+      <h2>Facilitator Tools</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>Group Randomizer</h3>
+          <p class="small">Paste one person per line. Optional tags after a pipe: <code>| power</code>, <code>| skeptic</code>, <code>| team</code>. The tool balances power users and skeptics across groups.</p>
+          <textarea id="names_input" class="note" placeholder="Example:
+Alex Johnson | PR | power
+Maria Lopez | Social | skeptic
+Jordan Kim | Ops
+..."></textarea>
+          <div class="two-col" style="margin-top:10px">
+            <div>
+              <label class="small">Group size</label>
+              <input id="group_size" type="number" value="5" min="2" class="note" style="min-height:0;height:40px">
+            </div>
+            <div>
+              <label class="small">Shuffle seed (optional)</label>
+              <input id="seed" type="text" class="note" placeholder="any text" style="min-height:0;height:40px">
+            </div>
+          </div>
+          <div class="quick" style="margin-top:10px">
+            <button class="btn ok" onclick="buildGroups()">Generate Groups</button>
+            <button class="btn" onclick="copyGroups()">Copy Groups</button>
+          </div>
+        </div>
+        <div class="panel" id="groups_output">
+          <h3>Groups</h3>
+          <div id="groups_grid" class="cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activity1" class="section">
+      <h2>Activity 1: Cross‑Functional Prompt Challenge</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>Objective</h3>
+          <p>Build practical prompting skills and share best practices in mixed groups. Target is one strong prompt per group with a clear before and after improvement.</p>
+          <h3>Setup</h3>
+          <ul>
+            <li>Groups of 4–5 with mixed functions and at least one confident AI user.</li>
+            <li>One laptop or phone per group with ChatGPT or ChatTBG open.</li>
+            <li>Timebox to 15 minutes, then 5 minutes for quick share outs.</li>
+          </ul>
+          <h3>Instructions</h3>
+          <ol>
+            <li>Pick one challenge below. Write a quick first prompt and run it.</li>
+            <li>Identify weaknesses. Iterate by adding context, constraints, examples, and output format.</li>
+            <li>Capture your best prompt and a short snippet of improved output.</li>
+          </ol>
+          <div style="margin-top:8px">
+            <span class="small">Activity 1 Timer</span>
+            <span class="pill" id="a1Time">00:00</span>
+            <button class="btn" onclick="startTimer('a1')">Start</button>
+            <button class="btn" onclick="pauseTimer('a1')">Pause</button>
+            <button class="btn" onclick="resetTimer('a1')">Reset</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Prompt Tips</h3>
+          <ul>
+            <li><strong>Role</strong> Tell the AI who to be. Example: Senior PR strategist.</li>
+            <li><strong>Goal</strong> State the outcome. Example: 2 paragraph pitch email.</li>
+            <li><strong>Context</strong> Give facts, audience, tone, constraints.</li>
+            <li><strong>Format</strong> Ask for bullet points, table, or sections.</li>
+            <li><strong>Examples</strong> Provide a short sample to match style.</li>
+            <li><strong>Iterate</strong> Improve output with follow up prompts.</li>
+          </ul>
+          <div class="hr"></div>
+          <h3>Challenges</h3>
+          <ul>
+            <li><strong>Pitch Condense</strong> Turn a long media pitch into a tight version for a specific reporter.</li>
+            <li><strong>Social Spark</strong> Produce caption options and 10 relevant hashtags for a campaign post.</li>
+            <li><strong>PR to Client Update</strong> Summarize a press release into a 3 bullet client update.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:12px">
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('p1')">Copy</button>
+          <h3>Sample Prompt 1: Pitch Condense</h3>
+          <pre id="p1" class="code">You are a senior PR strategist. Condense the pitch below into 2 short paragraphs for {{REPORTER_NAME}} at {{OUTLET}}.
+Audience: {{beat or coverage area}}, tone: professional and concise, include one timely hook.
+Output: subject line, 2 paragraph email, and 3 alternate subject lines.
+Pitch:
+{{paste original pitch here}}
+</pre>
+        </div>
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('p2')">Copy</button>
+          <h3>Sample Prompt 2: Social Captions</h3>
+          <pre id="p2" class="code">You are a social media manager for {{BRAND}}. Create 6 caption options for Instagram that reflect {{tone or voice}}.
+Include 10 relevant hashtags and 3 CTA variants. Provide a table with columns: Caption, Hashtags, CTA.
+Inputs: {{key message or link}}.
+Constraints: 150 characters max for captions, avoid jargon.</pre>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:12px">
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('p3')">Copy</button>
+          <h3>Sample Prompt 3: Press Release to Client Update</h3>
+          <pre id="p3" class="code">Act as an account manager. Summarize the press release below into a client update.
+Provide: 3 bullet highlights, 1 risk to monitor, and next best action. Use plain language.
+Release:
+{{paste text or link}}</pre>
+        </div>
+        <div class="panel">
+          <h3>Group Notes</h3>
+          <textarea id="notes_a1" class="note" placeholder="Paste your best prompt and a short snippet of output here"></textarea>
+          <p class="small">Notes autosave in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="activity2" class="section">
+      <h2>Activity 2: Intra‑Team Solution Design</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>Objective</h3>
+          <p>Identify one or two high‑value workflow candidates per team and outline how AI will help. Keep scope feasible to pilot within 30 days.</p>
+          <h3>Examples by Team</h3>
+          <ul>
+            <li><strong>PR</strong> Media list research, release and pitch first drafts, coverage summaries.</li>
+            <li><strong>Social</strong> Caption variants, hashtag sets, social listening digests.</li>
+            <li><strong>Creative</strong> Mood boards, alt text, asset tags, concept statements.</li>
+            <li><strong>Marketing</strong> Campaign brief outlines, persona drafts, content calendars.</li>
+            <li><strong>Operations</strong> Meeting notes, spreadsheet cleanup, budget reconciliation snapshots.</li>
+          </ul>
+          <div style="margin-top:8px">
+            <span class="small">Activity 2 Timer</span>
+            <span class="pill" id="a2Time">00:00</span>
+            <button class="btn" onclick="startTimer('a2')">Start</button>
+            <button class="btn" onclick="pauseTimer('a2')">Pause</button>
+            <button class="btn" onclick="resetTimer('a2')">Reset</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Design Prompts</h3>
+          <div class="copy-wrap">
+            <button class="btn copy-btn" onclick="copyBlock('design1')">Copy</button>
+            <pre id="design1" class="code">Worksheet bullets:
+1) Pain point or slow step:
+2) AI assist step:
+3) Tool to use:
+4) Draft prompt:
+5) Human review and signoff:
+6) Win metric and estimate:
+7) Owner and next step:</pre>
+          </div>
+          <div class="hr"></div>
+          <div class="copy-wrap">
+            <button class="btn copy-btn" onclick="copyBlock('design2')">Copy</button>
+            <pre id="design2" class="code">Pilot outline:
+- Scope: {{process and boundaries}}
+- Inputs: {{what AI will see}}
+- Output: {{what AI produces}}
+- Safeguards: {{data limits, brand QA}}
+- Success: {{time saved, quality, errors avoided}}
+- Timeline: {{start date, 2 week check, 30 day decision}}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h3>Team Worksheet</h3>
+        <div class="two-col">
+          <div>
+            <label class="small">Pain point or slow step</label>
+            <textarea id="w1" class="note" placeholder="Describe the task and where time is lost"></textarea>
+          </div>
+          <div>
+            <label class="small">AI assist step</label>
+            <textarea id="w2" class="note" placeholder="What will AI do first or best here"></textarea>
+          </div>
+          <div>
+            <label class="small">Tool and draft prompt</label>
+            <textarea id="w3" class="note" placeholder="Tool name and a first prompt to try"></textarea>
+          </div>
+          <div>
+            <label class="small">Human review and guardrails</label>
+            <textarea id="w4" class="note" placeholder="How you will check, edit, and approve"></textarea>
+          </div>
+          <div>
+            <label class="small">Win metric and estimate</label>
+            <textarea id="w5" class="note" placeholder="Minutes saved per run, quality markers, error rate"></textarea>
+          </div>
+          <div>
+            <label class="small">Owner and next step</label>
+            <textarea id="w6" class="note" placeholder="Who will pilot, what happens next, date"></textarea>
+          </div>
+        </div>
+        <div class="quick" style="margin-top:10px">
+          <button class="btn accent" onclick="copyWorksheet()">Copy Worksheet Summary</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h3>Time Saved Estimator</h3>
+        <div class="grid grid-3">
+          <div>
+            <label class="small">Minutes saved per run</label>
+            <input id="m_per_run" type="number" value="20" min="0" class="note" style="min-height:0;height:40px">
+          </div>
+          <div>
+            <label class="small">Runs per week</label>
+            <input id="runs_per_week" type="number" value="3" min="0" class="note" style="min-height:0;height:40px">
+          </div>
+          <div>
+            <label class="small">People using it</label>
+            <input id="people" type="number" value="3" min="1" class="note" style="min-height:0;height:40px">
+          </div>
+        </div>
+        <div class="quick">
+          <button class="btn ok" onclick="calcSavings()">Calculate</button>
+          <div id="calcResult" class="small" style="font-weight:700"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="report" class="section">
+      <h2>Report Outs and Reflection</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>Two Minute Template</h3>
+          <ol>
+            <li><strong>Task</strong> What we targeted and why it matters.</li>
+            <li><strong>AI Assist</strong> What AI will do and the tool to use.</li>
+            <li><strong>Guardrails</strong> How we will review for quality and brand.</li>
+            <li><strong>Impact</strong> Time saved or quality gain we expect.</li>
+            <li><strong>Next Step</strong> Owner and start date.</li>
+          </ol>
+          <div style="margin-top:8px">
+            <span class="small">Team Timer</span>
+            <span class="pill" id="teamTime">00:00</span>
+            <button class="btn" onclick="startTimer('team')">Start</button>
+            <button class="btn" onclick="pauseTimer('team')">Pause</button>
+            <button class="btn" onclick="resetTimer('team')">Reset</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Reflection Questions</h3>
+          <ul>
+            <li>What changed in your perspective on AI today</li>
+            <li>Which prompt trick or workflow idea was most useful</li>
+            <li>What support do you need to pilot your idea</li>
+          </ul>
+          <textarea id="notes_reflect" class="note" placeholder="Capture key insights or asks here"></textarea>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h3>Report Log</h3>
+        <div class="two-col">
+          <div>
+            <label class="small">Task</label>
+            <input id="log_task" class="note" style="min-height:0;height:40px" placeholder="What you targeted">
+          </div>
+          <div>
+            <label class="small">AI Assist</label>
+            <input id="log_assist" class="note" style="min-height:0;height:40px" placeholder="What AI will do">
+          </div>
+          <div>
+            <label class="small">Tool</label>
+            <input id="log_tool" class="note" style="min-height:0;height:40px" placeholder="Tool to use">
+          </div>
+          <div>
+            <label class="small">Guardrails</label>
+            <input id="log_guard" class="note" style="min-height:0;height:40px" placeholder="Review and brand checks">
+          </div>
+          <div>
+            <label class="small">Impact</label>
+            <input id="log_impact" class="note" style="min-height:0;height:40px" placeholder="Time saved or quality gain">
+          </div>
+          <div>
+            <label class="small">Owner / Start</label>
+            <input id="log_owner" class="note" style="min-height:0;height:40px" placeholder="Owner and start date">
+          </div>
+        </div>
+        <div class="quick" style="margin-top:10px">
+          <button class="btn ok" onclick="addLog()">Add to Log</button>
+          <button class="btn" onclick="exportCSV()">Export CSV</button>
+          <button class="btn" onclick="copyMarkdown()">Copy Markdown</button>
+        </div>
+        <div class="hr"></div>
+        <div id="log_table_wrap" class="panel" style="background:#0b1020">
+          <table id="log_table" style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr>
+                <th style="text-align:left;border-bottom:1px solid var(--border);padding:6px">Task</th>
+                <th style="text-align:left;border-bottom:1px solid var(--border);padding:6px">AI Assist</th>
+                <th style="text-align:left;border-bottom:1px solid var(--border);padding:6px">Tool</th>
+                <th style="text-align:left;border-bottom:1px solid var(--border);padding:6px">Guardrails</th>
+                <th style="text-align:left;border-bottom:1px solid var(--border);padding:6px">Impact</th>
+                <th style="text-align:left;border-bottom:1px solid var(--border);padding:6px">Owner / Start</th>
+              </tr>
+            </thead>
+            <tbody id="log_body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="starter" class="section">
+      <h2>Team Starter Packs</h2>
+      <p class="lead">Collapsible packs with preloaded prompts for each team. Open a pack and use <em>Copy all</em> to grab a ready set.</p>
+
+      <div class="panel">
+        <details id="starter_pr" open>
+          <summary><strong>PR Pack</strong> — pitches, coverage, media lists</summary>
+          <div class="quick" style="margin:10px 0">
+            <button class="btn" onclick="copyPack('starter_pr')">Copy all</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr1')">Copy</button>
+              <pre id="sp_pr1" class="code">Act as a senior PR strategist. Draft a first‑pass press pitch for {{outlet}} about {{news}}.
+Audience: {{reporter and beat}}. Tone: concise, value first. Include subject line and 2‑paragraph email.
+Inputs: {{3 key facts}}.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr2')">Copy</button>
+              <pre id="sp_pr2" class="code">You are a media analyst. Summarize these links into a client‑ready coverage digest.
+Table columns: Outlet, Link, Headline, 1‑line takeaway, Sentiment. Add 3 bullets on themes and 1 risk.
+Links:
+{{paste URLs}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr3')">Copy</button>
+              <pre id="sp_pr3" class="code">Research reporters for {{topic}} in {{region}}. Return 20 entries as a table:
+Name, Outlet, Beat, Recent related story (title + link). Use only public info.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr4')">Copy</button>
+              <pre id="sp_pr4" class="code">Condense this pitch into 2 short paragraphs and 3 alternate subject lines for {{reporter}} at {{outlet}}.
+Keep references accurate and add one timely hook:
+{{paste original pitch}}</pre>
+            </div>
+          </div>
+        
+          <div class="hr"></div>
+          <h3>Examples</h3>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr1_ex')">Copy</button>
+              <pre id="sp_pr1_ex" class="code">EXAMPLE — River & Rye restaurant opening
+Act as a senior PR strategist. Write a first‑pass pitch to a DC food editor about the opening of River & Rye in Navy Yard.
+Audience: DC food editor, focus on new openings. Tone: concise, value first.
+Include: subject line, 2‑paragraph email, and 3 alternate subject lines.
+Inputs:
+- Opening date: July 18
+- Chef: James Beard semifinalist Maya Chen
+- Angle: hyper‑local sourcing from Ward 7 urban farms</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr2_ex')">Copy</button>
+              <pre id="sp_pr2_ex" class="code">EXAMPLE — Coverage digest for Capitol Arts Festival
+You are a media analyst. Summarize coverage using the links below into a client‑ready digest.
+Return a table: Outlet, Link, Headline, 1‑line takeaway, Sentiment. Add 3 bullets on themes and 1 risk.
+Links:
+https://example.com/artsfest/preview
+https://example.com/artsfest/lineup
+https://example.com/artsfest/economic‑impact</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr3_ex')">Copy</button>
+              <pre id="sp_pr3_ex" class="code">EXAMPLE — Media list for SunGrid Energy community solar
+Research reporters covering clean energy and utility bills in the DC region.
+Return 20 entries as a table: Name, Outlet, Beat, Recent related story (title + link).</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_pr4_ex')">Copy</button>
+              <pre id="sp_pr4_ex" class="code">EXAMPLE — Condense pitch for Union Street Coffee Roasters
+Condense the following pitch into 2 short paragraphs and 3 alternate subject lines for a local business reporter.
+Add one timely hook about summer cold brew demand.
+Pitch:
+{{paste original pitch}}</pre>
+            </div>
+          </div>
+</details>
+      </div>
+
+      <div class="panel">
+        <details id="starter_social">
+          <summary><strong>Social Pack</strong> — captions, hashtags, listening</summary>
+          <div class="quick" style="margin:10px 0">
+            <button class="btn" onclick="copyPack('starter_social')">Copy all</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc1')">Copy</button>
+              <pre id="sp_soc1" class="code">You are a social media manager for {{brand}}. Create 10 caption options for {{platform}}.
+Tone: {{voice}}. Include 8–12 relevant hashtags and 3 CTA options. Return a table.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc2')">Copy</button>
+              <pre id="sp_soc2" class="code">Summarize social listening on {{topic}} for the past 7 days.
+Provide top themes, representative quotes, sentiment split, and 3 content ideas to test.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc3')">Copy</button>
+              <pre id="sp_soc3" class="code">Draft 8 friendly reply templates for common comments and DMs on {{platform}}.
+Keep on‑brand, short, and varied. Include placeholders like {{name}} and {{link}}.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc4')">Copy</button>
+              <pre id="sp_soc4" class="code">Repurpose this long‑form post into 5 micro‑posts and 3 story frames for {{platform}}.
+Keep one core hook, and propose a posting cadence.
+Content:
+{{paste}}</pre>
+            </div>
+          </div>
+        
+          <div class="hr"></div>
+          <h3>Examples</h3>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc1_ex')">Copy</button>
+              <pre id="sp_soc1_ex" class="code">EXAMPLE — Union Street Coffee Roasters
+You are a social media manager. Create 10 Instagram captions for the "Cold Brew Summer Fridays" promo.
+Tone: bright, witty, concise. Include 10 relevant hashtags and 3 CTA options. Return a table.
+Key message: $2 off any cold brew 3–6 pm every Friday in July.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc2_ex')">Copy</button>
+              <pre id="sp_soc2_ex" class="code">EXAMPLE — Capitol Arts Festival listening
+Summarize social conversation in the past 7 days about #CapitolArtsFest.
+Provide top themes, representative quotes, sentiment split, and 3 content ideas to test.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc3_ex')">Copy</button>
+              <pre id="sp_soc3_ex" class="code">EXAMPLE — GreenLink Mobility replies
+Draft 8 friendly reply templates for DMs about scooter safety, pricing, and lost helmet claims on Instagram.
+Include placeholders like {{name}} and {{link}}.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_soc4_ex')">Copy</button>
+              <pre id="sp_soc4_ex" class="code">EXAMPLE — Urban Trails Half Marathon
+Repurpose this blog post into 5 micro‑posts and 3 story frames for Instagram.
+Keep one core hook and propose a posting cadence.
+Content:
+"5 ways to prep for race day in the heat" (paste excerpt)</pre>
+            </div>
+          </div>
+</details>
+      </div>
+
+      <div class="panel">
+        <details id="starter_creative">
+          <summary><strong>Creative Pack</strong> — concepts, alt text, asset tags</summary>
+          <div class="quick" style="margin:10px 0">
+            <button class="btn" onclick="copyPack('starter_creative')">Copy all</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre1')">Copy</button>
+              <pre id="sp_cre1" class="code">Act as a creative director. Write 5 concept statements for a campaign about {{theme}}.
+For each, include a visual mood, color notes, and a 1‑line rationale.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre2')">Copy</button>
+              <pre id="sp_cre2" class="code">Generate descriptive, ADA‑friendly alt text for the following image set.
+Return a table with: File name, Alt text (<= 125 chars), Keywords.
+Images: {{list}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre3')">Copy</button>
+              <pre id="sp_cre3" class="code">Tag these assets for searchability. Return a table with: File name, Tags (comma‑separated), Suggested folder.
+Assets: {{list}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre4')">Copy</button>
+              <pre id="sp_cre4" class="code">Write a 1‑page creative brief from the notes below.
+Sections: Objective, Audience, Message, Deliverables, Constraints, Timeline, Open Questions.
+Notes:
+{{paste}}</pre>
+            </div>
+          </div>
+        
+          <div class="hr"></div>
+          <h3>Examples</h3>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre1_ex')">Copy</button>
+              <pre id="sp_cre1_ex" class="code">EXAMPLE — Capitol Arts Festival key art
+Write 5 concept statements for the 2025 festival poster.
+For each, include a visual mood, color notes (indigo, magenta accents), and a 1‑line rationale.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre2_ex')">Copy</button>
+              <pre id="sp_cre2_ex" class="code">EXAMPLE — Alt text set
+Images: stage_crowd.jpg, kids_chalk_art.jpg, night_lights.jpg
+Generate ADA‑friendly alt text (<= 125 chars) and return a table with File, Alt text, Keywords.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre3_ex')">Copy</button>
+              <pre id="sp_cre3_ex" class="code">EXAMPLE — Asset tagging
+Assets: posters.zip listing file names. Tag for searchability and suggest folders by campaign phase.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_cre4_ex')">Copy</button>
+              <pre id="sp_cre4_ex" class="code">EXAMPLE — River & Rye opening brief
+Write a 1‑page creative brief from the notes:
+Objective: opening night awareness; Deliverables: invite graphic, IG story set; Constraints: brand palette, AP style quotes.</pre>
+            </div>
+          </div>
+</details>
+      </div>
+
+      <div class="panel">
+        <details id="starter_marketing">
+          <summary><strong>Marketing Pack</strong> — briefs, personas, content plans</summary>
+          <div class="quick" style="margin:10px 0">
+            <button class="btn" onclick="copyPack('starter_marketing')">Copy all</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt1')">Copy</button>
+              <pre id="sp_mkt1" class="code">Draft a campaign brief outline for {{client}}.
+Sections: Objective, Audience, Single‑minded message, Channels, Content plan, Creative mood, Timeline, KPIs.
+Inputs: {{goals and context}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt2')">Copy</button>
+              <pre id="sp_mkt2" class="code">Create a lightweight persona for {{audience}}.
+Include: Goals, Pain points, Triggers, Content they value, Channels, Sample messaging.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt3')">Copy</button>
+              <pre id="sp_mkt3" class="code">Turn these notes into a 4‑week content calendar for {{channels}}.
+Provide a table with: Date, Topic, Format, Owner, Draft prompt to generate first pass.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt4')">Copy</button>
+              <pre id="sp_mkt4" class="code">Given this campaign, write 5 headline options and a 100‑word landing blurb.
+Keep voice {{brand voice}} and avoid jargon.</pre>
+            </div>
+          </div>
+        
+          <div class="hr"></div>
+          <h3>Examples</h3>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt1_ex')">Copy</button>
+              <pre id="sp_mkt1_ex" class="code">EXAMPLE — SunGrid Energy signups (Ward 7/8)
+Draft a campaign brief outline to drive community solar enrollment.
+Inputs: lower bills up to 15 percent, no panel install, sign up in 5 minutes; audience: homeowners and renters.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt2_ex')">Copy</button>
+              <pre id="sp_mkt2_ex" class="code">EXAMPLE — Persona
+Create a persona for "Energy‑savvy renter" in Ward 7. Include goals, pain points, triggers, channels, and sample messaging.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt3_ex')">Copy</button>
+              <pre id="sp_mkt3_ex" class="code">EXAMPLE — 4‑week calendar
+Turn these notes into a 4‑week calendar across IG, TikTok, Email.
+Provide a table: Date, Topic, Format, Owner, Draft prompt.
+Notes: launch July 1, live signup demo reel week 2, partner spotlight week 3.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_mkt4_ex')">Copy</button>
+              <pre id="sp_mkt4_ex" class="code">EXAMPLE — Headlines and blurb
+Given this campaign, write 5 headline options and a 100‑word landing page blurb for GreenLink Mobility membership.
+Voice: confident, friendly. Avoid jargon.</pre>
+            </div>
+          </div>
+</details>
+      </div>
+
+      <div class="panel">
+        <details id="starter_ops">
+          <summary><strong>Operations Pack</strong> — meetings, spreadsheets, checklists</summary>
+          <div class="quick" style="margin:10px 0">
+            <button class="btn" onclick="copyPack('starter_ops')">Copy all</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops1')">Copy</button>
+              <pre id="sp_ops1" class="code">Summarize this meeting transcript into: 5 highlights, decisions, action items by owner and date, open risks.
+Return a clean outline suitable for a follow‑up email.
+Transcript: {{paste}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops2')">Copy</button>
+              <pre id="sp_ops2" class="code">Normalize the dataset below: fix casing, standardize dates to YYYY‑MM‑DD, remove duplicates.
+Output a CSV‑like table with columns: {{list}}.
+Data:
+{{rows}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops3')">Copy</button>
+              <pre id="sp_ops3" class="code">Draft an SOP from the notes below. Use numbered steps, pre‑checks, and a Done checklist.
+Notes:
+{{paste}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops4')">Copy</button>
+              <pre id="sp_ops4" class="code">Create a weekly summary email from these bullet updates.
+Include: wins, blockers, next steps by owner. Keep under 200 words.
+Bullets:
+{{paste}}</pre>
+            </div>
+          </div>
+        
+          <div class="hr"></div>
+          <h3>Examples</h3>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops1_ex')">Copy</button>
+              <pre id="sp_ops1_ex" class="code">EXAMPLE — QBR summary
+Summarize this meeting transcript for "Union Street Coffee Q2 content planning" into highlights, decisions, action items with owners.
+Transcript excerpt:
+{{paste}}</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops2_ex')">Copy</button>
+              <pre id="sp_ops2_ex" class="code">EXAMPLE — Normalize sample data
+Columns: Name, Email, Date, Amount
+Rows:
+john DOE, jd@example.com, 7/2/25, $120
+Jane Doe, JANE@EXAMPLE.COM, 2025-07-03, $45.00
+J. Doe, jd@example.com, 07-03-2025, $45</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops3_ex')">Copy</button>
+              <pre id="sp_ops3_ex" class="code">EXAMPLE — SOP from notes
+Notes:
+- Pull coverage links from MuckRack and Google Alerts daily
+- Paste links into tracker
+- Summarize top 5 in weekly email
+Draft an SOP with steps, pre‑checks, and a Done checklist.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_ops4_ex')">Copy</button>
+              <pre id="sp_ops4_ex" class="code">EXAMPLE — Weekly summary email
+Create a weekly summary email for Capitol Arts Festival from these bullets.
+Include wins, blockers, next steps by owner. Keep under 200 words.
+Bullets:
+{{paste}}</pre>
+            </div>
+          </div>
+</details>
+      </div>
+
+      <div class="panel">
+        <details id="starter_data">
+          <summary><strong>Data Pack</strong> — cleanup, analysis, reporting</summary>
+          <div class="quick" style="margin:10px 0">
+            <button class="btn" onclick="copyPack('starter_data')">Copy all</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data1')">Copy</button>
+              <pre id="sp_data1" class="code">You are a data assistant. Clean and normalize the following CSV rows. 
+Fix headers, coerce numbers, and output a corrected table with the same columns.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data2')">Copy</button>
+              <pre id="sp_data2" class="code">Analyze the dataset summary and list 5 key insights and 3 risks.
+Suggest 2 visualizations and provide the exact chart titles and axis labels.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data3')">Copy</button>
+              <pre id="sp_data3" class="code">Turn this table into a client‑ready weekly report: headline, 3 bullets on trends,
+one flagged anomaly, and a short next‑steps section. Keep to 180 words.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data4')">Copy</button>
+              <pre id="sp_data4" class="code">From these KPIs, draft a leadership email with: 3 wins, 2 risks, 1 clear ask.
+Tone: confident, concise, American English. Limit to 150 words.</pre>
+            </div>
+          </div>
+        
+          <div class="hr"></div>
+          <h3>Examples</h3>
+          <div class="grid grid-2">
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data1_ex')">Copy</button>
+              <pre id="sp_data1_ex" class="code">EXAMPLE — Clean CSV
+Headers: date, campaign, clicks, spend
+Rows:
+7/1/25, IG reel, 120, $45
+2025-07-02, email blast, 75, 18.50
+07-03-2025, tiktok, 210, $62</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data2_ex')">Copy</button>
+              <pre id="sp_data2_ex" class="code">EXAMPLE — Insights
+Dataset summary:
+- Reach up 18 percent WoW
+- CTR down 0.6 percentage points
+- Spend flat at $1250
+List 5 insights, 3 risks, and suggest 2 charts with exact titles and axes.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data3_ex')">Copy</button>
+              <pre id="sp_data3_ex" class="code">EXAMPLE — Weekly report from table
+Table:
+Week, Reach, CTR, Conversions
+W1, 120k, 2.1%, 45
+W2, 142k, 1.8%, 38
+Turn this into a 180‑word client‑ready report with one flagged anomaly and clear next steps.</pre>
+            </div>
+            <div class="copy-wrap">
+              <button class="btn copy-btn" onclick="copyBlock('sp_data4_ex')">Copy</button>
+              <pre id="sp_data4_ex" class="code">EXAMPLE — Leadership email
+From these KPIs, draft a leadership email with 3 wins, 2 risks, 1 clear ask.
+KPIs: Net new followers +3.2k, CAC $42, conversion rate 2.4%, top post saves +27%.</pre>
+            </div>
+          </div>
+</details>
+      </div>
+    </section>
+
+
+    <section id="library" class="section">
+      <h2>Prompt Library Starter</h2>
+      <p class="lead">Copy and adapt these to your work. Build on the patterns: role, goal, context, constraints, output format, examples.</p>
+      <div class="grid grid-2">
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('lib_pr1')">Copy</button>
+          <h3>PR Pitch Draft</h3>
+          <pre id="lib_pr1" class="code">Act as a senior PR strategist. Write a first draft pitch for {{outlet}} about {{news}}.
+Audience: {{reporter name and beat}}. Tone: clear, concise, value first.
+Include: subject line, 2 paragraph email, and 3 optional angles.
+Inputs: {{3 bullets of facts}}.
+Constraints: American English, avoid hype.</pre>
+        </div>
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('lib_pr2')">Copy</button>
+          <h3>Coverage Summary</h3>
+          <pre id="lib_pr2" class="code">You are a media analyst. Summarize the articles below into a client‑ready digest.
+Provide a table with columns: Outlet, Link, Headline, 1 line takeaway, Sentiment.
+Include a 3 bullet trend summary and 1 risk to monitor.
+Articles:
+{{paste links or text}}</pre>
+        </div>
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('lib_soc1')">Copy</button>
+          <h3>Caption Variants</h3>
+          <pre id="lib_soc1" class="code">You are a social media manager. Generate 10 caption variants for {{platform}}.
+Tone: {{e.g., smart, friendly}}. Include 8 to 12 relevant hashtags per caption.
+Return a table with columns: Caption, Hashtags, CTA.
+Base content:
+{{paste key points}}</pre>
+        </div>
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('lib_ops1')">Copy</button>
+          <h3>Meeting Summary</h3>
+          <pre id="lib_ops1" class="code">You are an operations analyst. Summarize the following meeting transcript.
+Include: 5 bullet highlights, decisions made, action items by owner, dates, open risks.
+Return a clean outline for a follow up email.
+Transcript:
+{{paste text}}</pre>
+        </div>
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('lib_mkt1')">Copy</button>
+          <h3>Campaign Brief Outline</h3>
+          <pre id="lib_mkt1" class="code">Act as a marketing lead. Draft a campaign brief outline for {{client}}.
+Include sections: Objective, Audience, Single minded message, Channels, Content plan,
+Creative mood, Timeline, KPIs. Provide a one page summary.
+Inputs: {{client info and goals}}</pre>
+        </div>
+        <div class="panel copy-wrap">
+          <button class="btn copy-btn" onclick="copyBlock('lib_data1')">Copy</button>
+          <h3>Data Cleanup</h3>
+          <pre id="lib_data1" class="code">You are a data assistant. Normalize the list below. Tasks: fix casing, standardize dates,
+remove duplicates, and output as a CSV table with columns I provide.
+Columns: {{list columns}}.
+Data:
+{{paste rows}}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="section">
+      <h2>Printable Prompt Cards</h2>
+      <p class="lead">Print these as a quick desk reference. Use your browser Print button above. Cards will lay out cleanly when printed to PDF or paper.</p>
+      <div class="card-grid">
+        <div class="prompt-card"><h4>Prompt Pattern</h4><p>Role + Goal + Context + Constraints + Output + Example</p><p class="small">Example: You are a PR strategist. Goal: 2 paragraph pitch. Context: reporter and beat. Constraints: concise, American English. Output: subject plus email.</p></div>
+        <div class="prompt-card"><h4>Editing and Tone</h4><p>Polish this for clarity and brand voice. Fix grammar and tighten without changing meaning. Return a tracked version and a clean version.</p></div>
+        <div class="prompt-card"><h4>Email Draft</h4><p>Turn these bullets into a draft email for {{audience}}. Keep it under 150 words. Use a clear subject and a direct ask at the end.</p></div>
+        <div class="prompt-card"><h4>Press Release First Draft</h4><p>Create a first draft release using AP style. Include headline, subhead, 3 body paragraphs, quote, boilerplate. Keep placeholders where needed.</p></div>
+        <div class="prompt-card"><h4>Media List Starter</h4><p>Given this topic and region, list 15 reporters with outlet and beat. Return as a table. Use only public information.</p></div>
+        <div class="prompt-card"><h4>Coverage Digest</h4><p>Summarize coverage into 5 bullets with sentiment, then provide a table of links with headline and one line takeaway.</p></div>
+        <div class="prompt-card"><h4>Social Hashtags</h4><p>Generate 12 relevant hashtags for {{topic}}. Mix high volume and niche tags. Avoid banned or spammy tags.</p></div>
+        <div class="prompt-card"><h4>Caption Options</h4><p>Write 8 caption variants for {{platform}}. Tone {{voice}}. Include 3 CTA options. Keep to {{char limit}} characters.</p></div>
+        <div class="prompt-card"><h4>Meeting Notes</h4><p>Summarize the transcript into highlights, decisions, and action items with owners and dates. Return a one page summary for email.</p></div>
+        <div class="prompt-card"><h4>Spreadsheet Cleanup</h4><p>Normalize the dataset. Fix casing, remove duplicates, standardize date format. Output the cleaned table.</p></div>
+        <div class="prompt-card"><h4>Proposal Outline</h4><p>Create a proposal outline from the inputs. Include problem, solution, approach, timeline, budget ranges, and next steps.</p></div>
+        <div class="prompt-card"><h4>Brand Voice</h4><p>Rewrite in {{brand}} voice. Use American spelling. Keep factual content. Provide 2 style options and a rationale.</p></div>
+      </div>
+    </section>
+
+    <section id="toolkit" class="section">
+      <h2>Toolkit and Guidelines</h2>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>Usage Guidelines</h3>
+          <ul>
+            <li>Do not place confidential client data into public tools. Use internal tools for sensitive content.</li>
+            <li>Always review and edit AI output before sharing externally.</li>
+            <li>Request output formats that make review easy. Bullets and tables are faster to scan.</li>
+            <li>Keep prompts and examples short. Iterate in steps for better control.</li>
+            <li>Capture strong prompts in the library so others benefit.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Pilot Playbook</h3>
+          <ol>
+            <li>Pick a contained workflow that runs weekly and has measurable time impact.</li>
+            <li>Document inputs, outputs, and the human check step.</li>
+            <li>Run for two weeks and track time saved and quality signals.</li>
+            <li>Decide to scale, improve, or park. Share outcomes with the team.</li>
+          </ol>
+          <textarea id="notes_toolkit" class="note" placeholder="Team commitments, owners, and dates"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="small">
+    Built by OptimaNova AI for The Brand Guild AI 102 workshop. Print this page to PDF for a leave‑behind. Notes are stored locally in your browser.
+  </footer>
+
+  <script>
+    /* Simple timers */
+    const timers = {};
+    function startTimer(id){
+      const el = document.getElementById(id+'Time');
+      if(!timers[id]) timers[id] = {sec:0, running:false, el};
+      const t = timers[id];
+      if(t.running) return;
+      t.running = true;
+      t.interval = setInterval(()=>{
+        t.sec += 1;
+        const m = Math.floor(t.sec/60).toString().padStart(2,'0');
+        const s = (t.sec%60).toString().padStart(2,'0');
+        t.el.textContent = m+':'+s;
+      },1000);
+    }
+    function pauseTimer(id){ const t = timers[id]; if(!t) return; clearInterval(t.interval); t.running=false; }
+    function resetTimer(id){ const t = timers[id]; if(!t) return; clearInterval(t.interval); t.running=false; t.sec=0; t.el.textContent='00:00'; }
+
+    /* Copy helpers */
+    async function copyBlock(id){
+      const el = document.getElementById(id);
+      const text = el.innerText;
+      try{ await navigator.clipboard.writeText(text); notify(el, 'Copied'); }
+      catch(e){
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+    }
+    function notify(el, msg){
+      const note = document.createElement('div'); note.textContent = msg;
+      note.style.position='absolute'; note.style.right='10px'; note.style.bottom='10px';
+      note.style.background='rgba(34,211,238,.1)'; note.style.border='1px solid var(--accent)';
+      note.style.padding='6px 10px'; note.style.borderRadius='8px';
+      el.parentElement.style.position='relative'; el.parentElement.appendChild(note);
+      setTimeout(()=>note.remove(),1200);
+    }
+
+    /* Local storage for notes */
+    const noteIds = ['notes_session','notes_a1','notes_reflect','notes_toolkit','w1','w2','w3','w4','w5','w6','m_per_run','runs_per_week','people','names_input','group_size','seed','log_task','log_assist','log_tool','log_guard','log_impact','log_owner'];
+    function loadNotes(){
+      noteIds.forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        const val = localStorage.getItem('aix_'+id);
+        if(val!==null){
+          if(el.tagName==='INPUT') el.value = val;
+          else el.value = val;
+        }
+        el.addEventListener('input',()=>{ localStorage.setItem('aix_'+id, el.value); });
+      });
+    }
+    function clearAllNotes(){
+      if(confirm('Clear all saved notes on this hub')){
+        noteIds.forEach(id=>localStorage.removeItem('aix_'+id));
+        localStorage.removeItem('aix_report_log');
+        location.reload();
+      }
+    }
+    window.addEventListener('load',loadNotes);
+
+    /* Worksheet summary copy */
+    function copyWorksheet(){
+      const fields = [
+        ['Pain point', document.getElementById('w1').value.trim()],
+        ['AI assist', document.getElementById('w2').value.trim()],
+        ['Tool and prompt', document.getElementById('w3').value.trim()],
+        ['Human review', document.getElementById('w4').value.trim()],
+        ['Win metric', document.getElementById('w5').value.trim()],
+        ['Owner and next', document.getElementById('w6').value.trim()],
+      ];
+      const text = fields.map(([k,v])=> k+': '+(v||'-')).join('\\n');
+      navigator.clipboard.writeText(text).then(()=>{ alert('Worksheet copied'); });
+    }
+
+    /* Savings calc */
+    function calcSavings(){
+      const m = parseFloat(document.getElementById('m_per_run').value||0);
+      const r = parseFloat(document.getElementById('runs_per_week').value||0);
+      const p = parseFloat(document.getElementById('people').value||1);
+      const minutes = m*r*p;
+      const hours = (minutes/60).toFixed(1);
+      const result = document.getElementById('calcResult');
+      result.textContent = 'Estimated weekly savings: '+minutes+' minutes ('+hours+' hours)';
+    }
+
+    /* Group Randomizer */
+    function seededRandom(seed){
+      let s = 0;
+      for(let i=0;i<seed.length;i++){ s = (s*31 + seed.charCodeAt(i)) >>> 0; }
+      return function(){ s = (1103515245 * s + 12345) % 0x80000000; return s / 0x80000000; }
+    }
+    function shuffle(array, rng){
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor((rng?rng():Math.random()) * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+    function parseNames(text){
+      return text.split(/\\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
+        const parts = l.split('|').map(p=>p.trim());
+        const name = parts[0]||'';
+        const tags = parts.slice(1).map(p=>p.toLowerCase());
+        return {name, tags};
+      });
+    }
+    function buildGroups(){
+      const input = document.getElementById('names_input').value;
+      const size = Math.max(2, parseInt(document.getElementById('group_size').value||5));
+      const seed = document.getElementById('seed').value||'';
+      let people = parseNames(input);
+      const rng = seed ? seededRandom(seed) : null;
+      const power = people.filter(p=>p.tags.some(t=>t.includes('power')));
+      const skeptic = people.filter(p=>p.tags.some(t=>t.includes('skeptic')));
+      const neutral = people.filter(p=>!p.tags.some(t=>t.includes('power')||t.includes('skeptic')));
+      shuffle(power, rng); shuffle(skeptic, rng); shuffle(neutral, rng);
+      const total = people.length;
+      const groupCount = Math.max(1, Math.ceil(total/size));
+      const groups = Array.from({length:groupCount}, ()=>[]);
+      function roundRobin(list){ let i=0; list.forEach(p=>{ groups[i%groupCount].push(p); i++; }); }
+      roundRobin(power); roundRobin(skeptic); roundRobin(neutral);
+      groups.forEach(g=>shuffle(g, rng));
+      renderGroups(groups);
+    }
+    function renderGroups(groups){
+      const wrap = document.getElementById('groups_grid');
+      wrap.innerHTML='';
+      groups.forEach((g,idx)=>{
+        const card = document.createElement('div'); card.className='card';
+        const h = document.createElement('h4'); h.textContent = 'Group '+(idx+1);
+        h.style.margin='0 0 6px'; h.style.color='#e9d5ff'; card.appendChild(h);
+        const ul = document.createElement('ul');
+        g.forEach(p=>{ const li = document.createElement('li'); li.textContent = p.name + (p.tags.length? '  ['+p.tags.join(', ')+']':'');
+                       ul.appendChild(li); });
+        card.appendChild(ul); wrap.appendChild(card);
+      });
+    }
+    function copyGroups(){
+      const cards = document.querySelectorAll('#groups_grid .card');
+      let text = '';
+      cards.forEach(c=>{
+        const title = c.querySelector('h4').textContent;
+        const items = Array.from(c.querySelectorAll('li')).map(li=>'- '+li.textContent).join('\\n');
+        text += title+'\\n'+items+'\\n\\n';
+      });
+      navigator.clipboard.writeText(text).then(()=>{ alert('Groups copied'); });
+    }
+
+    /* Report Log */
+    const LOG_KEY = 'aix_report_log';
+    function loadLog(){
+      try{ const raw = localStorage.getItem(LOG_KEY);
+           if(raw){ renderLog(JSON.parse(raw)); } else { renderLog([]); } }
+      catch(e){ renderLog([]); }
+    }
+    function saveLog(arr){ localStorage.setItem(LOG_KEY, JSON.stringify(arr)); }
+    function getLog(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); }catch(e){ return []; } }
+    function addLog(){
+      const row = {
+        task: document.getElementById('log_task').value.trim(),
+        assist: document.getElementById('log_assist').value.trim(),
+        tool: document.getElementById('log_tool').value.trim(),
+        guard: document.getElementById('log_guard').value.trim(),
+        impact: document.getElementById('log_impact').value.trim(),
+        owner: document.getElementById('log_owner').value.trim()
+      };
+      const arr = getLog(); arr.push(row); saveLog(arr); renderLog(arr);
+      ['log_task','log_assist','log_tool','log_guard','log_impact','log_owner'].forEach(id=>document.getElementById(id).value='');
+    }
+    function renderLog(arr){
+      const body = document.getElementById('log_body'); if(!body) return; body.innerHTML = '';
+      arr.forEach((r,i)=>{
+        const tr = document.createElement('tr');
+        function td(text){ const el = document.createElement('td'); el.style.padding='6px'; el.style.borderBottom='1px solid var(--border)'; el.textContent = text; return el; }
+        tr.appendChild(td(r.task)); tr.appendChild(td(r.assist)); tr.appendChild(td(r.tool));
+        tr.appendChild(td(r.guard)); tr.appendChild(td(r.impact)); tr.appendChild(td(r.owner));
+        body.appendChild(tr);
+      });
+    }
+    function exportCSV(){
+      const arr = getLog();
+      const cols = ['Task','AI Assist','Tool','Guardrails','Impact','Owner / Start'];
+      const rows = [cols].concat(arr.map(r=>[r.task,r.assist,r.tool,r.guard,r.impact,r.owner]));
+      const csv = rows.map(r=>r.map(x=>`"${(x||'').replace(/"/g,'""')}"`).join(',')).join('\\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download='AI_Excellence_Hub_Report_Log.csv'; a.click();
+    }
+    function copyMarkdown(){
+      const arr = getLog();
+      let md = '| Task | AI Assist | Tool | Guardrails | Impact | Owner / Start |\\n|---|---|---|---|---|---|\\n';
+      arr.forEach(r=>{ md += `| ${r.task||''} | ${r.assist||''} | ${r.tool||''} | ${r.guard||''} | ${r.impact||''} | ${r.owner||''} |\\n`; });
+      navigator.clipboard.writeText(md).then(()=>{ alert('Log copied as Markdown'); });
+    }
+    window.addEventListener('load',()=>{ loadLog(); });
+  </script>
+</body>
+</html>
